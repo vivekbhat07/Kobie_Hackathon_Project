@@ -18,8 +18,8 @@ pipeline {
 
                         echo ""
                         echo "╔══════════════════════════════════════════════════════════════════╗"
-                        echo "║           K8sGPT AI DIAGNOSTICS — ONE-CLICK-OPS                ║"
-                        echo "║         Self-hosted Ollama · llama3.2:1b · Zero API Cost          ║"
+                        echo "║           K8sGPT AI DIAGNOSTICS — ONE-CLICK-OPS                  ║"
+                        echo "║         Self-hosted Ollama · llama3.2:1b · Zero API Cost         ║"
                         echo "╚══════════════════════════════════════════════════════════════════╝"
                         echo ""
                         echo "   Namespace : ''' + params.NAMESPACE + '''"
@@ -44,7 +44,7 @@ pipeline {
                         fi
 
                         echo ""
-                        echo "  ✅ Analysis complete — powered by Ollama in-cluster"
+                        echo "   Analysis complete — powered by Ollama in-cluster"
                         echo ""
                     '''
                 }
