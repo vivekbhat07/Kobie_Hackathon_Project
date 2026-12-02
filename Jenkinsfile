@@ -4,10 +4,10 @@ pipeline {
     }
 
     environment {
-        AWS_REGION     = 'ap-south-1'
+        aws_region     = 'ap-south-1'
         AWS_ACCOUNT_ID = '286836106281'
-        BACKEND_REPO   = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/backend"
-        FRONTEND_REPO  = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/frontend"
+        BACKEND_REPO   = "${AWS_ACCOUNT_ID}.dkr.ecr.${aws_region}.amazonaws.com/backend"
+        FRONTEND_REPO  = "${AWS_ACCOUNT_ID}.dkr.ecr.${aws_region}.amazonaws.com/frontend"
         GITOPS_REPO    = 'https://github.com/vivekbhat07/oneclick-gitops.git'
     }
 
@@ -196,9 +196,9 @@ pipeline {
                     sh """
                         export PATH=/shared-bin:\$PATH
 
-                        aws ecr get-login-password --region ${AWS_REGION} | \
+                        aws ecr get-login-password --region ${aws_region} | \
                         docker login --username AWS --password-stdin \
-                        ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com
+                        ${AWS_ACCOUNT_ID}.dkr.ecr.${aws_region}.amazonaws.com
 
                         docker push ${BACKEND_REPO}:${env.IMAGE_TAG}
                         docker push ${FRONTEND_REPO}:${env.IMAGE_TAG}
